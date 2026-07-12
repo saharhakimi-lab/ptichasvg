@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מבצע הפיצוח | SVG לעומת תמונה רגילה</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Assistant', sans-serif; background: #F6F4FD; color: #1B1B2F; }
+  .display { font-family: 'Rubik', sans-serif; }
+  @keyframes tuvia-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(91, 95, 239, 0.55); }
+    50% { box-shadow: 0 0 0 14px rgba(91, 95, 239, 0); }
+  }
+  .tuvia-fab { animation: tuvia-glow 2.2s infinite; }
+  .task-card { transition: transform .25s ease, box-shadow .25s ease; }
+  .task-card:hover { transform: translateY(-4px); }
+  .task-check:checked ~ .task-strike { text-decoration: line-through; opacity: .55; }
+  .task-check:checked ~ .task-num { background: #14B886 !important; }
+</style>
+</head>
+<body class="min-h-screen pb-20">
+
+  <!-- Toviya Bot Floating Button -->
+  <a href="https://gemini.google.com/gem/15ExDVuN9k6DOAY_Wv6rjylb2smyYhHD9?usp=sharing" target="_blank" rel="noopener"
+     class="tuvia-fab fixed bottom-6 left-6 z-50 flex items-center gap-3 bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white font-bold px-5 py-4 rounded-full shadow-2xl transition duration-300 transform hover:scale-105">
+    <span class="text-2xl">🤖</span>
+    <span class="text-sm md:text-base">תקוע/ה? דבר עם טוביה - הבוט שמלווה אותך במשימה</span>
+  </a>
+
+  <!-- HERO -->
+  <header class="max-w-5xl mx-auto px-5 pt-10 pb-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <span class="display font-black text-sm px-4 py-1.5 rounded-full bg-white shadow-sm border border-indigo-100 text-indigo-600">מגמת יישומים גרפיים · כיתה י'</span>
+      <a href="https://gemini.google.com/gem/15ExDVuN9k6DOAY_Wv6rjylb2smyYhHD9?usp=sharing" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white font-black px-5 py-2.5 rounded-full shadow-lg transition-all transform hover:scale-105">
+        <span>🤖</span><span>שאל את טוביה</span>
+      </a>
+    </div>
+
+    <h1 class="display font-black text-4xl sm:text-5xl leading-tight mb-4">מבצע הפיצוח: <span class="text-indigo-600">מה מסתתר</span> בתוך תמונה?</h1>
+    <p class="text-lg text-stone-700 font-semibold max-w-2xl mb-10">כל תמונה שאתה רואה במסך בנויה בדרך מסוימת. היום תגלה שיש שתי "שפות" שונות לגמרי לתאר תמונה - ותבין למה מעצבים מקצועיים תמיד שואלים "<span class="text-fuchsia-600">SVG או לא SVG?</span>" לפני שהם מתחילים לעבוד.</p>
+
+    <!-- Signature visual: pixel vs smooth zoom -->
+    <div class="bg-white rounded-3xl shadow-lg border border-indigo-100 p-6 sm:p-8 grid sm:grid-cols-2 gap-6 mb-4">
+      <div class="text-center">
+        <svg viewBox="0 0 100 100" class="w-full max-w-[220px] mx-auto rounded-2xl border-4 border-rose-200" shape-rendering="crispEdges">
+          <rect width="100" height="100" fill="#fff"/>
+          <rect x="20" y="10" width="10" height="10" fill="#FF6B6B"/><rect x="30" y="10" width="10" height="10" fill="#FF6B6B"/><rect x="40" y="10" width="10" height="10" fill="#FF6B6B"/>
+          <rect x="10" y="20" width="10" height="10" fill="#FF6B6B"/><rect x="50" y="20" width="10" height="10" fill="#FF6B6B"/><rect x="20" y="20" width="10" height="10" fill="#fff"/><rect x="30" y="20" width="10" height="10" fill="#fff"/><rect x="40" y="20" width="10" height="10" fill="#fff"/>
+          <rect x="10" y="30" width="10" height="10" fill="#FF6B6B"/><rect x="50" y="30" width="10" height="10" fill="#FF6B6B"/>
+          <rect x="10" y="40" width="10" height="10" fill="#FF6B6B"/><rect x="50" y="40" width="10" height="10" fill="#FF6B6B"/>
+          <rect x="10" y="50" width="10" height="10" fill="#FF6B6B"/><rect x="50" y="50" width="10" height="10" fill="#FF6B6B"/>
+          <rect x="20" y="60" width="10" height="10" fill="#FF6B6B"/><rect x="40" y="60" width="10" height="10" fill="#FF6B6B"/>
+          <rect x="30" y="70" width="10" height="10" fill="#FF6B6B"/>
+        </svg>
+        <p class="display font-black text-rose-500 mt-3">תמונה רגילה (PNG/JPG)</p>
+        <p class="text-xs font-semibold text-stone-500">בהגדלה - רואים ריבועים (פיקסלים). זה בדיוק מה שקורה כשמגדילים תמונה כזו יותר מדי.</p>
+      </div>
+      <div class="text-center">
+        <svg viewBox="0 0 100 100" class="w-full max-w-[220px] mx-auto rounded-2xl border-4 border-indigo-200">
+          <rect width="100" height="100" fill="#fff"/>
+          <circle cx="50" cy="42" r="32" fill="#5B5FEF"/>
+        </svg>
+        <p class="display font-black text-indigo-600 mt-3">קובץ SVG</p>
+        <p class="text-xs font-semibold text-stone-500">בהגדלה - הקו נשאר חלק לגמרי. SVG לא שומר ריבועים, אלא נוסחה מתמטית שמציירת את הצורה מחדש בכל גודל.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOOLS -->
+  <section class="max-w-5xl mx-auto px-5 mb-12">
+    <h2 class="display font-black text-2xl mb-4">שני הכלים שתעבוד איתם היום</h2>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <a href="https://picsvg.com" target="_blank" rel="noopener"
+         class="task-card bg-white rounded-2xl p-6 shadow-md border-2 border-rose-100 hover:border-rose-300 block">
+        <span class="text-3xl">🖼️</span>
+        <h3 class="display font-black text-lg mt-2 mb-1">הממיר - <span dir="ltr">picsvg.com</span></h3>
+        <p class="text-sm text-stone-600 font-semibold">מעלים תמונה רגילה (<code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">jpg</code> / <code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">png</code>) והוא "מתרגם" אותה לקובץ <code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">SVG</code>.</p>
+      </a>
+      <a href="https://svgcodeeditor.com" target="_blank" rel="noopener"
+         class="task-card bg-white rounded-2xl p-6 shadow-md border-2 border-indigo-100 hover:border-indigo-300 block">
+        <span class="text-3xl">🧩</span>
+        <h3 class="display font-black text-lg mt-2 mb-1">העורך - <span dir="ltr">svgcodeeditor.com</span></h3>
+        <p class="text-sm text-stone-600 font-semibold">טוענים קובץ <code class="bg-indigo-50 px-1.5 py-0.5 rounded text-indigo-600">SVG</code>, רואים אותו על המסך, ובצד רואים ועורכים את הקוד שמצייר אותו.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section class="max-w-5xl mx-auto px-5">
+    <h2 class="display font-black text-2xl mb-1">5 המשימות שלך</h2>
+    <p class="text-stone-600 font-semibold mb-6">סמן כל משימה שסיימת. אין תשובה "נכונה" אחת - המטרה היא להתנסות ולהבין.</p>
+
+    <div class="space-y-5" id="tasks">
+
+      <label class="task-card flex gap-4 bg-white rounded-2xl p-5 shadow-md border-r-8 border-rose-400 cursor-pointer">
+        <input type="checkbox" class="task-check hidden" data-task="1">
+        <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-black display transition-colors">1</span>
+        <span class="task-strike">
+          <h3 class="display font-black text-lg mb-1">איקון נקי</h3>
+          <p class="text-sm text-stone-700 font-semibold leading-relaxed">חפש ברשת תמונה פשוטה עם רקע אחיד ואחיד (למשל איקון, לוגו או צורה ברורה) ושמור אותה למחשב. העלה אותה ל-<code dir="ltr" class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">picsvg.com</code> והורד את קובץ ה-<code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">SVG</code> שהתקבל. פתח אותו בדפדפן - זהה מה נשמר יפה ומה השתנה לעומת המקור.</p>
+        </span>
+      </label>
+
+      <label class="task-card flex gap-4 bg-white rounded-2xl p-5 shadow-md border-r-8 border-amber-400 cursor-pointer">
+        <input type="checkbox" class="task-check hidden" data-task="2">
+        <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-amber-400 text-white flex items-center justify-center font-black display transition-colors">2</span>
+        <span class="task-strike">
+          <h3 class="display font-black text-lg mb-1">אתגר התמונה המורכבת</h3>
+          <p class="text-sm text-stone-700 font-semibold leading-relaxed">הפעם נסה להמיר תמונה "אמיתית" - צילום עם הרבה צבעים וצללים (למשל תמונה שלך או של חיה). המר אותה גם כן דרך <code dir="ltr" class="bg-amber-50 px-1.5 py-0.5 rounded text-amber-600">picsvg.com</code>. כתוב במחברת שלך משפט אחד: מה קרה הפעם? האם התוצאה נראתה כמו המקור?</p>
+        </span>
+      </label>
+
+      <label class="task-card flex gap-4 bg-white rounded-2xl p-5 shadow-md border-r-8 border-teal-400 cursor-pointer">
+        <input type="checkbox" class="task-check hidden" data-task="3">
+        <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center font-black display transition-colors">3</span>
+        <span class="task-strike">
+          <h3 class="display font-black text-lg mb-1">מה יש מתחת למכסה המנוע?</h3>
+          <p class="text-sm text-stone-700 font-semibold leading-relaxed">קח את קובץ ה-<code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">SVG</code> מהמשימה הראשונה והעלה אותו ל-<code dir="ltr" class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">svgcodeeditor.com</code>. תסתכל בקוד שנפתח בצד - חפש שם לפחות שני תגיות (tags) שאתה מזהה, כמו <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">path</code>, <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">circle</code> או <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">rect</code>. רשום אותן.</p>
+        </span>
+      </label>
+
+      <label class="task-card flex gap-4 bg-white rounded-2xl p-5 shadow-md border-r-8 border-indigo-400 cursor-pointer">
+        <input type="checkbox" class="task-check hidden" data-task="4">
+        <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center font-black display transition-colors">4</span>
+        <span class="task-strike">
+          <h3 class="display font-black text-lg mb-1">שינוי צבע בלי לצייר מחדש</h3>
+          <p class="text-sm text-stone-700 font-semibold leading-relaxed">באותו קובץ בעורך - מצא במקום כלשהו בקוד את המילה <code class="bg-indigo-50 px-1.5 py-0.5 rounded text-indigo-600">fill</code> (זה הצבע של הצורה) ושנה את הערך שלה לצבע אחר, למשל <code class="bg-indigo-50 px-1.5 py-0.5 rounded text-indigo-600">red</code> או <code dir="ltr" class="bg-indigo-50 px-1.5 py-0.5 rounded text-indigo-600">#00FF00</code>. שים לב איך התצוגה משתנה מיד - בלי שהיה צריך לצייר מחדש שום דבר.</p>
+        </span>
+      </label>
+
+      <label class="task-card flex gap-4 bg-white rounded-2xl p-5 shadow-md border-r-8 border-fuchsia-400 cursor-pointer">
+        <input type="checkbox" class="task-check hidden" data-task="5">
+        <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-fuchsia-500 text-white flex items-center justify-center font-black display transition-colors">5</span>
+        <span class="task-strike">
+          <h3 class="display font-black text-lg mb-1">מבחן ההגדלה הגדול</h3>
+          <p class="text-sm text-stone-700 font-semibold leading-relaxed">פתח בדפדפן בנפרד את התמונה המקורית שלך (מ-JPG/PNG) ואת קובץ ה-SVG שיצרת, ובשניהם תגדיל (<code class="bg-fuchsia-50 px-1.5 py-0.5 rounded text-fuchsia-600">Ctrl</code> + גלגלת עכבר, או <code class="bg-fuchsia-50 px-1.5 py-0.5 rounded text-fuchsia-600">Ctrl</code>+<code class="bg-fuchsia-50 px-1.5 py-0.5 rounded text-fuchsia-600">+</code>) עד 400%. סכם במשפט אחד: באיזה פורמט כדאי לבחור אם רוצים לוגו שיודפס גם על שלט ענק?</p>
+        </span>
+      </label>
+
+    </div>
+
+    <div id="done-msg" class="hidden mt-8 bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white rounded-2xl p-6 text-center shadow-lg">
+      <p class="display font-black text-xl">🎉 סיימת את כל 5 המשימות!</p>
+      <p class="font-semibold mt-1">עכשיו אתה יודע להבדיל בין תמונה רגילה לקובץ SVG - זה בדיוק הבסיס שעליו נבנה בהמשך.</p>
+    </div>
+  </section>
+
+  <footer class="max-w-5xl mx-auto px-5 mt-14 text-center text-stone-500 text-sm font-semibold">
+    נתקעת באחת המשימות? טוביה תמיד זמין בכפתור הצף למטה. 🤖
+  </footer>
+
+<script>
+  const checks = document.querySelectorAll('.task-check');
+  const doneMsg = document.getElementById('done-msg');
+  const STORAGE_KEY = 'svg_intro_progress';
+
+  function updateDone() {
+    const allChecked = [...checks].every(c => c.checked);
+    doneMsg.classList.toggle('hidden', !allChecked);
+  }
+
+  function save() {
+    const state = {};
+    checks.forEach(c => state[c.dataset.task] = c.checked);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function load() {
+    try {
+      const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      checks.forEach(c => { c.checked = !!state[c.dataset.task]; });
+    } catch (e) {}
+  }
+
+  checks.forEach(c => c.addEventListener('change', () => { save(); updateDone(); }));
+  load();
+  updateDone();
+</script>
+</body>
+</html>
