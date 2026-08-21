@@ -18,6 +18,20 @@
   .task-card:hover { transform: translateY(-4px); }
   .task-check:checked ~ .task-strike { text-decoration: line-through; opacity: .55; }
   .task-check:checked ~ .task-num { background: #14B886 !important; }
+  
+  /* אנימציית סיבוב לאוואטר (4 שניות לכותרת) */
+  @keyframes spin-crazy {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .crazy-spin {
+    animation: spin-crazy 4s linear infinite;
+  }
+
+  /* אנימציית סיבוב איטית לאייקוני הכלים (14 שניות) */
+  .crazy-spin-slow {
+    animation: spin-crazy 14s linear infinite;
+  }
 </style>
 </head>
 <body class="min-h-screen pb-20">
@@ -25,7 +39,12 @@
   <!-- HERO -->
   <header class="max-w-5xl mx-auto px-5 pt-10 pb-6">
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-      <span class="display font-black text-sm px-4 py-1.5 rounded-full bg-white shadow-sm border border-indigo-100 text-indigo-600">מגמת יישומים גרפיים · כיתה י'</span>
+      <!-- כותרת קטנה מעודכנת עם אוואטר מסתובב מימין -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border border-indigo-100">
+        <img src="https://lh3.googleusercontent.com/d/1t9QaPCKLvtAhWncetA83ALY8EIvpnFte" alt="Avatar" class="w-7 h-7 rounded-full crazy-spin shadow">
+        <span class="display font-black text-sm text-indigo-600">יישומים גרפיים - סהר - י7</span>
+      </div>
+
       <a href="https://gemini.google.com/gem/15ExDVuN9k6DOAY_Wv6rjylb2smyYhHD9?usp=sharing" target="_blank" rel="noopener"
          class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white font-black px-5 py-2.5 rounded-full shadow-lg transition-all transform hover:scale-105">
         <span>🤖</span><span>שאל את טוביה</span>
@@ -68,13 +87,15 @@
     <div class="grid sm:grid-cols-2 gap-5">
       <a href="https://picsvg.com" target="_blank" rel="noopener"
          class="task-card bg-white rounded-2xl p-6 shadow-md border-2 border-rose-100 hover:border-rose-300 block">
-        <span class="text-3xl">🖼️</span>
+        <!-- אוואטר מוקטן ומסתובב ב-14 שניות -->
+        <img src="https://lh3.googleusercontent.com/d/1t9QaPCKLvtAhWncetA83ALY8EIvpnFte" alt="Avatar" class="w-9 h-9 rounded-full crazy-spin-slow shadow-sm mb-1">
         <h3 class="display font-black text-lg mt-2 mb-1">הממיר - <span dir="ltr">picsvg.com</span></h3>
         <p class="text-sm text-stone-600 font-semibold">מעלים תמונה רגילה (<code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">jpg</code> / <code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">png</code>) והוא "מתרגם" אותה לקובץ <code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">SVG</code>.</p>
       </a>
       <a href="https://svgcodeeditor.com" target="_blank" rel="noopener"
          class="task-card bg-white rounded-2xl p-6 shadow-md border-2 border-indigo-100 hover:border-indigo-300 block">
-        <span class="text-3xl">🧩</span>
+        <!-- אוואטר מוקטן ומסתובב ב-14 שניות -->
+        <img src="https://lh3.googleusercontent.com/d/1t9QaPCKLvtAhWncetA83ALY8EIvpnFte" alt="Avatar" class="w-9 h-9 rounded-full crazy-spin-slow shadow-sm mb-1">
         <h3 class="display font-black text-lg mt-2 mb-1">העורך - <span dir="ltr">svgcodeeditor.com</span></h3>
         <p class="text-sm text-stone-600 font-semibold">טוענים קובץ <code class="bg-indigo-50 px-1.5 py-0.5 rounded text-indigo-600">SVG</code>, רואים אותו על המסך, ובצד רואים ועורכים את הקוד שמצייר אותו.</p>
       </a>
@@ -83,7 +104,7 @@
 
   <!-- TASKS -->
   <section class="max-w-5xl mx-auto px-5">
-    <h2 class="display font-black text-2xl mb-1">5 המשימות שלך</h2>
+    <h2 class="display font-black text-2xl mb-1">6 המשימות שלך</h2>
     <p class="text-stone-600 font-semibold mb-6">סמן כל משימה שסיימת. אין תשובה "נכונה" אחת - המטרה היא להתנסות ולהבין.</p>
 
     <div class="space-y-5" id="tasks">
@@ -93,7 +114,7 @@
         <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-black display transition-colors">1</span>
         <span class="task-strike">
           <h3 class="display font-black text-lg mb-1">איקון נקי</h3>
-          <p class="text-sm text-stone-700 font-semibold leading-relaxed">חפש ברשת תמונה פשוטה עם רקע אחיד ואחיד (למשל איקון, לוגו או צורה ברורה) ושמור אותה למחשב. העלה אותה ל-<code dir="ltr" class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">picsvg.com</code> והורד את קובץ ה-<code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">SVG</code> שהתקבל. פתח אותו בדפדפן - זהה מה נשמר יפה ומה השתנה לעומת המקור.</p>
+          <p class="text-sm text-stone-700 font-semibold leading-relaxed">חפש ברשת תמונה פשוטה עם רקע אחיד (למשל איקון, לוגו או צורה ברורה) ושמור אותה למחשב. העלה אותה ל-<code dir="ltr" class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">picsvg.com</code> והורד את קובץ ה-<code class="bg-rose-50 px-1.5 py-0.5 rounded text-rose-600">SVG</code> שהתקבל. פתח אותו בדפדפן - זהה מה נשמר יפה ומה השתנה לעומת המקור.</p>
         </span>
       </label>
 
@@ -111,7 +132,7 @@
         <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center font-black display transition-colors">3</span>
         <span class="task-strike">
           <h3 class="display font-black text-lg mb-1">מה יש מתחת למכסה המנוע?</h3>
-          <p class="text-sm text-stone-700 font-semibold leading-relaxed">קח את קובץ ה-<code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">SVG</code> מהמשימה הראשונה והעלה אותו ל-<code dir="ltr" class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">svgcodeeditor.com</code>. תסתכל בקוד שנפתח בצד - חפש שם לפחות שני תגיות (tags) שאתה מזהה, כמו <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">path</code>, <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">circle</code> או <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">rect</code>. רשום אותן.</p>
+          <p class="text-sm text-stone-700 font-semibold leading-relaxed">קח את קובץ ה-<code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">SVG</code> מהמשימה הראשונה והעלה אותו ל-<code dir="ltr" class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">svgcodeeditor.com</code>. תסתכל בקוד שנפתח בצד - חפש שם לפחות שתי תגיות (tags) שאתה מזהה, כמו <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">path</code>, <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">circle</code> או <code class="bg-teal-50 px-1.5 py-0.5 rounded text-teal-600">rect</code>. רשום אותן.</p>
         </span>
       </label>
 
@@ -133,10 +154,26 @@
         </span>
       </label>
 
+      <label class="task-card flex gap-4 bg-white rounded-2xl p-5 shadow-md border-r-8 border-emerald-400 cursor-pointer">
+        <input type="checkbox" class="task-check hidden" data-task="6">
+        <span class="task-num shrink-0 w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-black display transition-colors">6</span>
+        <span class="task-strike">
+          <h3 class="display font-black text-lg mb-1">🚀 רפלקציה: מציצים לקדימה</h3>
+          <div class="text-sm text-stone-700 font-semibold leading-relaxed space-y-2">
+            <p>ענה בקצרה במחברת על 3 שאלות קלות שיעזרו לך להבין איזה מעצב אתה הולך להיות השנה:</p>
+            <ul class="list-disc list-inside space-y-1 text-stone-600">
+              <li>מה הדבר הכי מגניב או מפתיע שגילת היום על קוד שתופס תמונות?</li>
+              <li>אם היית יכול לעצב קובץ SVG מושלם משלך - איזה אלמנט, מותג או לוגו היית רוצה לבנות במו ידיך?</li>
+              <li>איזה סופר-כוח עיצובי היית רוצה לרכוש עד סוף השנה במגמה?</li>
+            </ul>
+          </div>
+        </span>
+      </label>
+
     </div>
 
     <div id="done-msg" class="hidden mt-8 bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white rounded-2xl p-6 text-center shadow-lg">
-      <p class="display font-black text-xl">🎉 סיימת את כל 5 המשימות!</p>
+      <p class="display font-black text-xl">🎉 סיימת את כל 6 המשימות!</p>
       <p class="font-semibold mt-1">עכשיו אתה יודע להבדיל בין תמונה רגילה לקובץ SVG - זה בדיוק הבסיס שעליו נבנה בהמשך.</p>
     </div>
   </section>
