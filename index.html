@@ -26,6 +26,7 @@
 
   .svg-pane { transition: transform .25s ease, box-shadow .25s ease; }
   .svg-pane:hover { transform: translateY(-3px); box-shadow: 0 12px 26px -8px rgba(217,119,6,.35); }
+  
   .checker-bg {
     background-image:
       linear-gradient(45deg, #f1e9d8 25%, transparent 25%),
@@ -37,6 +38,8 @@
     background-color: #fffaf0;
   }
   .step-num { flex-shrink: 0; }
+  .img-zoom-hover { transition: transform 0.3s ease; }
+  .img-zoom-hover:hover { transform: scale(1.05); }
 </style>
 </head>
 <body class="min-h-screen pb-20">
@@ -58,30 +61,46 @@
     <p class="text-base sm:text-lg text-stone-700 font-semibold max-w-2xl mb-8">ברוכים הבאים לשיעור הראשון! היום נכיר את עולם ה-<span class="text-fuchsia-600 font-bold">SVG</span> בעזרת עבודה מעשית וכלים אינטראקטיביים.</p>
   </header>
 
-  <main class="max-w-4xl mx-auto px-5 space-y-6">
+  <main class="max-w-4xl mx-auto px-5 space-y-8">
 
-    <div class="bg-white rounded-3xl p-6 shadow-md border-r-8 border-rose-400">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="step-num w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center font-black display">1</span>
-        <h2 class="display font-black text-xl">שלב 1: התמונה שלנו, ואיך הופכים אותה ל-SVG</h2>
+    <!-- שלב 1: ניתוח תמונה פיקסלית והמרה ל-SVG -->
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-r-8 border-rose-500 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="step-num w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-black display text-lg">1</span>
+        <h2 class="display font-black text-2xl text-stone-800">שלב 1: התמונה שלנו - מה קורה כשמגדילים?</h2>
       </div>
-      <p class="text-sm text-stone-700 font-semibold mb-4">זו התמונה שנעבוד איתה היום — היא כבר מוצגת לך כאן, בלי צורך לפתוח כלום. לחץ "הורד" כדי לשמור אותה, ואז העלה אותה לאתר <code dir="ltr" class="bg-rose-50 text-rose-600 px-1 rounded">picsvg.com</code> כדי לייצר ממנה קוד SVG.</p>
 
-      <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100 grid sm:grid-cols-[220px_1fr] gap-4 items-center">
-        <div class="checker-bg rounded-2xl border-2 border-rose-200 p-3 flex items-center justify-center shadow-sm">
-          <img src="https://lh3.googleusercontent.com/d/1oyV8BL70j8tf8fb8VLueX-S-nxeTpqIy=w400" alt="התמונה של השיעור" class="max-w-full max-h-40 object-contain rounded-lg" loading="lazy">
+      <div class="bg-rose-50/60 p-5 rounded-2xl border border-rose-100 grid sm:grid-cols-[240px_1fr] gap-6 items-center">
+        <div class="flex flex-col items-center">
+          <a href="https://lh3.googleusercontent.com/d/1UNM43cUYz4KZAr1qLlEH4tLXw1kkhiz7" target="_blank" title="לחץ להגדלת התמונה בלשונית חדשה" class="group relative block checker-bg rounded-2xl border-2 border-rose-300 p-2 overflow-hidden shadow-sm hover:border-rose-500 transition">
+            <img src="https://lh3.googleusercontent.com/d/1UNM43cUYz4KZAr1qLlEH4tLXw1kkhiz7" alt="תמונת מקור פיקסלית" class="w-full h-44 object-contain rounded-lg img-zoom-hover">
+            <span class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-stone-900/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow backdrop-blur-sm opacity-90 group-hover:opacity-100 transition">
+              🔍 לחץ להגדלה בחלון חדש
+            </span>
+          </a>
         </div>
-        <div class="flex flex-col gap-2.5">
-          <a href="https://lh3.googleusercontent.com/d/1oyV8BL70j8tf8fb8VLueX-S-nxeTpqIy=w1600" download target="_blank" rel="noopener" class="bg-white border-2 border-rose-200 text-rose-700 px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm hover:border-rose-500 transition text-center">
-            📥 הורד את התמונה
-          </a>
-          <a href="https://picsvg.com" target="_blank" rel="noopener" class="bg-rose-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow hover:bg-rose-700 transition text-center">
-            מעבר לאתר ההמרה picsvg.com 🔗
-          </a>
+
+        <div class="space-y-3">
+          <h3 class="display font-bold text-lg text-rose-900">🔍 חוקרים את התמונה: משהו כאן מטושטש?</h3>
+          <p class="text-stone-700 font-semibold leading-relaxed text-sm">
+            התמונה שמשמאל היא **תמונה פיקסלית (Bitmap / Raster)**. 
+            לחץ עליה כדי לפתוח אותה בחלון חדש, ובצע בה <strong>זום-אין (Zoom-In)</strong> מקרוב. 
+            שים לב איך ככל שמגדילים אותה, האיכות יורדת, הקווים מאבדים מהחדות ומתגלים הפיקסלים!
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="https://lh3.googleusercontent.com/d/1UNM43cUYz4KZAr1qLlEH4tLXw1kkhiz7" download target="_blank" rel="noopener" class="bg-white border-2 border-rose-300 text-rose-700 px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm hover:bg-rose-100 transition inline-flex items-center gap-2">
+              📥 הורד את התמונה
+            </a>
+            <a href="https://picsvg.com" target="_blank" rel="noopener" class="bg-rose-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow hover:bg-rose-700 transition inline-flex items-center gap-2">
+              🚀 מעבר לאתר picsvg.com 🔗
+            </a>
+          </div>
         </div>
       </div>
     </div>
 
+    <!-- שלב 2: הורדת קובץ SVG ועבודה בתוכנה וקטורית -->
     <div class="bg-white rounded-3xl p-6 shadow-md border-r-8 border-amber-400">
       <div class="flex items-center gap-3 mb-3">
         <span class="step-num w-9 h-9 rounded-xl bg-amber-400 text-white flex items-center justify-center font-black display">2</span>
@@ -131,55 +150,65 @@
       </div>
     </div>
 
-    <div class="bg-white rounded-3xl p-6 shadow-md border-r-8 border-teal-400">
-      <div class="flex items-center gap-3 mb-3">
+    <!-- שלב 3: משחקים עם קובץ וקטורי (מדביקים קוד מ-picsvg ומבצעים 10 שינויים) -->
+    <div id="step3-section" class="bg-white rounded-3xl p-6 shadow-md border-r-8 border-teal-400 space-y-4">
+      <div class="flex items-center gap-3 mb-1">
         <span class="step-num w-9 h-9 rounded-xl bg-teal-500 text-white flex items-center justify-center font-black display">3</span>
-        <h2 class="display font-black text-xl">משחקים עם קובץ וקטורי</h2>
+        <h2 class="display font-black text-xl">שלב 3: משחקים עם קובץ וקטורי בקוד</h2>
       </div>
-      <p class="text-sm text-stone-700 font-semibold mb-4">העתק את קוד ה-SVG של אחד האייקונים משלב 2, הדבק אותו בתיבה למטה, ולחץ "טען אייקון". לאחר מכן בחר מתוך 10 השינויים המעניינים וראה איך הקוד משתנה והאייקון מגיב!</p>
+      <p class="text-sm text-stone-700 font-semibold mb-2">
+        העתק את קוד ה-SVG שקיבלת מאתר <code dir="ltr" class="bg-teal-50 text-teal-700 px-1 rounded">picsvg.com</code> (או קוד של אחד האייקונים משלב 2), 
+        הדבק אותו בתיבה הריקה למטה. ברגע שתדביק - תוצאת ה-SVG תופיע מיד בחלון התצוגה! 
+        לאחר מכן בחר מתוך 10 השינויים המעניינים וראה איך הקוד והתמונה משתנים בזמן אמת.
+      </p>
 
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-teal-800 mb-1">הדבק כאן את קוד ה-SVG:</label>
+          <label for="step3SvgInput" class="block text-xs font-bold text-teal-800 mb-1.5">
+            ✏️ הדבק כאן את הקוד (הדבק כאן את הקוד):
+          </label>
           <div class="flex gap-2">
-            <textarea id="svgInput3" rows="3" placeholder="הדבק כאן <svg>...</svg>" class="w-full p-3 font-mono text-xs bg-slate-900 text-emerald-300 rounded-xl border-2 border-teal-200 focus:outline-none focus:border-teal-500" dir="ltr"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="35" fill="#10B981"/></svg></textarea>
-            <button onclick="loadCustomSvg(3)" class="bg-teal-600 hover:bg-teal-700 text-white px-5 rounded-xl font-bold text-sm transition shadow shrink-0">טען אייקון 🚀</button>
+            <textarea id="step3SvgInput" rows="4" 
+              placeholder="הדבק כאן את הקוד שקיבלת..." 
+              oninput="handleStep3SvgInput()"
+              class="w-full p-3 font-mono text-xs bg-slate-900 text-emerald-300 rounded-xl border-2 border-teal-200 focus:outline-none focus:border-teal-500 transition" dir="ltr"></textarea>
           </div>
         </div>
 
         <div class="bg-teal-50/50 p-5 rounded-2xl border border-teal-100 grid sm:grid-cols-2 gap-6 items-center">
           <div class="space-y-4">
             <div>
-              <label class="block text-xs font-bold text-teal-800 mb-1">בחר מתוך 10 שינויים מעניינים:</label>
-              <select id="modifySelect3" onchange="applySvgModification(3, this.value)" class="w-full p-2.5 bg-white border-2 border-teal-200 rounded-xl font-bold text-sm shadow-sm focus:outline-none focus:border-teal-600">
-                <option value="0">-- בחר שינוי בקוד --</option>
-                <option value="1">1. צבע מילוי אדום לוהט (#EF4444)</option>
-                <option value="2">2. צבע מילוי סגול מלכותי (#8B5CF6)</option>
-                <option value="3">3. הוספת מסגרת עוצמתית שחורה (stroke)</option>
-                <option value="4">4. הגדלת הצורה למקסימום (Scale Up)</option>
-                <option value="5">5. הקטנת הצורה למינימום (Scale Down)</option>
-                <option value="6">6. הזזה לפינה שמאלית עליונה</option>
-                <option value="7">7. הזזה לפינה ימנית תחתונה</option>
-                <option value="8">8. הוספת שקיפות חצי-מלאה (opacity="0.5")</option>
-                <option value="9">9. הפיכת הצבע לכתום שקיעה (#F97316)</option>
-                <option value="10">10. איפוס למצב המקורי</option>
+              <label for="modifySelect3" class="block text-xs font-bold text-teal-800 mb-1.5">🎨 בחר מתוך 10 שינויים אפשריים לבחירה:</label>
+              <select id="modifySelect3" onchange="applyStep3Modification(this.value)" class="w-full p-2.5 bg-white border-2 border-teal-200 rounded-xl font-bold text-sm shadow-sm focus:outline-none focus:border-teal-600">
+                <option value="0">-- 1. מצב מקורי כפי שהודבק --</option>
+                <option value="1">2. צבע מילוי אדום לוהט (#EF4444)</option>
+                <option value="2">3. צבע מילוי סגול מלכותי (#8B5CF6)</option>
+                <option value="3">4. הוספת מסגרת (Stroke) שחורה עוצמתית</option>
+                <option value="4">5. עיבוי עובי המסגרת (Stroke-width)</option>
+                <option value="5">6. שינוי רקע חלונית התצוגה לצהוב שמש</option>
+                <option value="6">7. הגדלת הצורה (Scale Up)</option>
+                <option value="7">8. הקטנת הצורה (Scale Down)</option>
+                <option value="8">9. הזזת הצורה הצידה בצירים (Translate)</option>
+                <option value="9">10. הוספת שקיפות חצי-מלאה (Opacity 0.5)</option>
               </select>
             </div>
 
-            <div class="code-box p-3 rounded-xl text-xs overflow-x-auto shadow-inner" id="code-box-3">
-              </div>
+            <div class="code-box p-3 rounded-xl text-xs max-h-36 overflow-y-auto overflow-x-auto shadow-inner" id="code-box-3">
+              <span class="text-stone-400 font-sans italic">// הקוד שתדביק יופיע כאן...</span>
+            </div>
           </div>
 
           <div class="text-center bg-white p-4 rounded-2xl border border-teal-100 shadow-sm flex flex-col items-center justify-center">
-            <div id="preview-container-3" class="w-36 h-36 checker-bg rounded-xl p-2 flex items-center justify-center border border-teal-200 overflow-hidden shadow-inner">
-              <svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="35" fill="#10B981"/></svg>
+            <div id="preview-container-3" class="w-40 h-40 checker-bg rounded-xl p-2 flex items-center justify-center border border-teal-200 overflow-hidden shadow-inner transition-colors">
+              <span class="text-xs font-bold text-stone-400">חלון תצוגה מעוצב 👁️</span>
             </div>
-            <span class="text-xs font-bold text-stone-500 mt-2">חלון תצוגה מעוצב 👁️</span>
+            <span class="text-xs font-bold text-stone-500 mt-2" id="step3StatusMsg">הדבק קוד SVG כדי לראות תצוגה חי</span>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- שלב 4: הדבק אייקון אחר ובצע 10 שינויים שונים -->
     <div class="bg-white rounded-3xl p-6 shadow-md border-r-8 border-indigo-400">
       <div class="flex items-center gap-3 mb-3">
         <span class="step-num w-9 h-9 rounded-xl bg-indigo-500 text-white flex items-center justify-center font-black display">4</span>
@@ -189,7 +218,7 @@
 
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-indigo-800 mb-1">הדבק כאן את קוד ה-SVG:</label>
+          <label for="svgInput4" class="block text-xs font-bold text-indigo-800 mb-1">הדבק כאן את קוד ה-SVG:</label>
           <div class="flex gap-2">
             <textarea id="svgInput4" rows="3" placeholder="הדבק כאן <svg>...</svg>" class="w-full p-3 font-mono text-xs bg-slate-900 text-indigo-300 rounded-xl border-2 border-indigo-200 focus:outline-none focus:border-indigo-500" dir="ltr"><svg viewBox="0 0 100 100" width="100" height="100"><rect x="20" y="20" width="60" height="60" rx="10" fill="#3B82F6"/></svg></textarea>
             <button onclick="loadCustomSvg(4)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 rounded-xl font-bold text-sm transition shadow shrink-0">טען אייקון 🚀</button>
@@ -199,7 +228,7 @@
         <div class="bg-indigo-50/50 p-5 rounded-2xl border border-indigo-100 grid sm:grid-cols-2 gap-6 items-center">
           <div class="space-y-4">
             <div>
-              <label class="block text-xs font-bold text-indigo-800 mb-1">בחר מתוך 10 שינויים מתקדמים אחרים:</label>
+              <label for="modifySelect4" class="block text-xs font-bold text-indigo-800 mb-1">בחר מתוך 10 שינויים מתקדמים אחרים:</label>
               <select id="modifySelect4" onchange="applySvgModification(4, this.value)" class="w-full p-2.5 bg-white border-2 border-indigo-200 rounded-xl font-bold text-sm shadow-sm focus:outline-none focus:border-indigo-600">
                 <option value="0">-- בחר שינוי מתקדם --</option>
                 <option value="1">1. צבע ירוק מנטה זוהר (#34D399)</option>
@@ -215,8 +244,7 @@
               </select>
             </div>
 
-            <div class="code-box p-3 rounded-xl text-xs overflow-x-auto shadow-inner" id="code-box-4">
-              </div>
+            <div class="code-box p-3 rounded-xl text-xs overflow-x-auto shadow-inner" id="code-box-4"></div>
           </div>
 
           <div class="text-center bg-white p-4 rounded-2xl border border-indigo-100 shadow-sm flex flex-col items-center justify-center">
@@ -229,6 +257,7 @@
       </div>
     </div>
 
+    <!-- שלב 5: רפלקציה וסיכום שיעור -->
     <div class="bg-white rounded-3xl p-6 shadow-md border-r-8 border-emerald-400">
       <div class="flex items-center gap-3 mb-3">
         <span class="step-num w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-black display">5</span>
@@ -262,8 +291,106 @@
   </a>
 
 <script>
+  // לוגיקה ייעודית לשלב 3 - הדבקת SVG והחלת 10 שינויים
+  let step3OriginalSvg = "";
+
+  function handleStep3SvgInput() {
+    const inputVal = document.getElementById('step3SvgInput').value.trim();
+    const container = document.getElementById('preview-container-3');
+    const codeBox = document.getElementById('code-box-3');
+    const statusMsg = document.getElementById('step3StatusMsg');
+
+    if (inputVal.includes('<svg')) {
+      step3OriginalSvg = inputVal;
+      container.innerHTML = inputVal;
+      codeBox.innerText = inputVal;
+      statusMsg.innerText = "✨ ה-SVG הוטען בהצלחה! כעת בחר שינוי מהרשימה.";
+      document.getElementById('modifySelect3').value = "0";
+    } else if (inputVal.length > 0) {
+      statusMsg.innerText = "⏳ מקליד... נא לוודא שיש תגית <svg>...";
+    } else {
+      container.innerHTML = `<span class="text-xs font-bold text-stone-400">חלון תצוגה מעוצב 👁️</span>`;
+      codeBox.innerHTML = `<span class="text-stone-400 font-sans italic">// הקוד שתדביק יופיע כאן...</span>`;
+      statusMsg.innerText = "הדבק קוד SVG כדי לראות תצוגה חי";
+    }
+  }
+
+  function applyStep3Modification(modType) {
+    if (!step3OriginalSvg) {
+      alert("אנא הדבק קוד SVG תקין תחילה בחלונית!");
+      document.getElementById('modifySelect3').value = "0";
+      return;
+    }
+
+    let parser = new DOMParser();
+    let doc = parser.parseFromString(step3OriginalSvg, "image/svg+xml");
+    let svgElement = doc.querySelector("svg");
+    let shapeElement = doc.querySelector("path, circle, rect, polygon, g") || svgElement;
+    let container = document.getElementById('preview-container-3');
+    
+    container.style.backgroundColor = "";
+
+    if (modType === "0") {
+      updateStep3Display(step3OriginalSvg, "מצב מקורי");
+      return;
+    }
+
+    let msg = "";
+    switch(modType) {
+      case "1":
+        if (shapeElement) shapeElement.setAttribute("fill", "#EF4444");
+        msg = `שונה מילוי ל-fill="#EF4444" (אדום)`;
+        break;
+      case "2":
+        if (shapeElement) shapeElement.setAttribute("fill", "#8B5CF6");
+        msg = `שונה מילוי ל-fill="#8B5CF6" (סגול)`;
+        break;
+      case "3":
+        if (shapeElement) {
+          shapeElement.setAttribute("stroke", "#0F172A");
+          shapeElement.setAttribute("stroke-width", "4");
+        }
+        msg = `נוספה מסגרת stroke="#0F172A"`;
+        break;
+      case "4":
+        if (shapeElement) shapeElement.setAttribute("stroke-width", "8");
+        msg = `עובתה המסגרת stroke-width="8"`;
+        break;
+      case "5":
+        container.style.backgroundColor = "#FEF08A";
+        msg = `שונה רקע חלונית התצוגה לצהוב`;
+        break;
+      case "6":
+        if (shapeElement) shapeElement.setAttribute("transform", "scale(1.25)");
+        msg = `הוגדל באמצעות scale(1.25)`;
+        break;
+      case "7":
+        if (shapeElement) shapeElement.setAttribute("transform", "scale(0.7)");
+        msg = `הוקטן באמצעות scale(0.7)`;
+        break;
+      case "8":
+        if (shapeElement) shapeElement.setAttribute("transform", "translate(15, 10)");
+        msg = `הוזז באמצעות translate(15, 10)`;
+        break;
+      case "9":
+        if (shapeElement) shapeElement.setAttribute("opacity", "0.5");
+        msg = `הוספה שקיפות opacity="0.5"`;
+        break;
+    }
+
+    let serializer = new XMLSerializer();
+    let finalCode = serializer.serializeToString(doc);
+    updateStep3Display(finalCode, msg);
+  }
+
+  function updateStep3Display(svgCode, msg) {
+    document.getElementById('preview-container-3').innerHTML = svgCode;
+    document.getElementById('code-box-3').innerText = svgCode;
+    document.getElementById('step3StatusMsg').innerText = `✨ ${msg}`;
+  }
+
+  // לוגיקה לשלב 4
   let originalSvgs = {
-    3: '<svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="35" fill="#10B981"/></svg>',
     4: '<svg viewBox="0 0 100 100" width="100" height="100"><rect x="20" y="20" width="60" height="60" rx="10" fill="#3B82F6"/></svg>'
   };
 
@@ -311,114 +438,17 @@
       return;
     }
 
-    if (step === 3) {
-      switch(modType) {
-        case "1":
-          shapeElement.setAttribute("fill", "#EF4444");
-          msg = `שודרג ל-fill="#EF4444" (אדום לוהט)`;
-          break;
-        case "2":
-          shapeElement.setAttribute("fill", "#8B5CF6");
-          msg = `שודרג ל-fill="#8B5CF6" (סגול מלכותי)`;
-          break;
-        case "3":
-          shapeElement.setAttribute("stroke", "#1E1B4B");
-          shapeElement.setAttribute("stroke-width", "6");
-          msg = `נוספה מסגרת stroke="#1E1B4B" עבה`;
-          break;
-        case "4":
-          if (shapeElement.tagName === "circle") {
-            shapeElement.setAttribute("r", "45");
-            msg = `הוגדל רדיוס r="45"`;
-          } else {
-            shapeElement.setAttribute("width", "85");
-            shapeElement.setAttribute("height", "85");
-            msg = `הוגדלו ממדי הצורה`;
-          }
-          break;
-        case "5":
-          if (shapeElement.tagName === "circle") {
-            shapeElement.setAttribute("r", "20");
-            msg = `הוקטן רדיוס r="20"`;
-          } else {
-            shapeElement.setAttribute("width", "40");
-            shapeElement.setAttribute("height", "40");
-            msg = `הוקטנו ממדי הצורה`;
-          }
-          break;
-        case "6":
-          shapeElement.setAttribute("transform", "translate(-10, -10)");
-          msg = `הוזז הצידה (transform translate)`;
-          break;
-        case "7":
-          shapeElement.setAttribute("transform", "translate(15, 15)");
-          msg = `הוזז ימינה-למטה`;
-          break;
-        case "8":
-          shapeElement.setAttribute("opacity", "0.5");
-          msg = `הוספה שקיפות opacity="0.5"`;
-          break;
-        case "9":
-          shapeElement.setAttribute("fill", "#F97316");
-          msg = `שודרג ל-fill="#F97316" (כתום שקיעה)`;
-          break;
-        case "10":
-          modifiedSvg = originalSvgs[3];
-          msg = `הוחזר למצב המקורי`;
-          break;
-      }
-    } else {
-      switch(modType) {
-        case "1":
-          shapeElement.setAttribute("fill", "#34D399");
-          msg = `שודרג ל-fill="#34D399" (ירוק מנטה)`;
-          break;
-        case "2":
-          shapeElement.setAttribute("fill", "#FBBF24");
-          msg = `שודרג ל-fill="#FBBF24" (צהוב שמש)`;
-          break;
-        case "3":
-          shapeElement.setAttribute("stroke", "#4338CA");
-          shapeElement.setAttribute("stroke-width", "8");
-          msg = `נוספה מסגרת סטייל stroke`;
-          break;
-        case "4":
-          shapeElement.setAttribute("transform", "scale(0.7) translate(15, 15)");
-          msg = `הוקטן באמצעות scale(0.7)`;
-          break;
-        case "5":
-          shapeElement.setAttribute("transform", "scale(1.1)");
-          msg = `הוגדל באמצעות scale(1.1)`;
-          break;
-        case "6":
-          if (shapeElement.hasAttribute("cx")) {
-            shapeElement.setAttribute("cx", "75");
-          } else if (shapeElement.hasAttribute("x")) {
-            shapeElement.setAttribute("x", "40");
-          }
-          msg = `הוזז ימינה בתוך הקואורדינטות`;
-          break;
-        case "7":
-          if (shapeElement.hasAttribute("cx")) {
-            shapeElement.setAttribute("cx", "25");
-          } else if (shapeElement.hasAttribute("x")) {
-            shapeElement.setAttribute("x", "10");
-          }
-          msg = `הוזז שמאלה בתוך הקואורדינטות`;
-          break;
-        case "8":
-          shapeElement.setAttribute("opacity", "0.3");
-          msg = `הוספה שקיפות עמוקה opacity="0.3"`;
-          break;
-        case "9":
-          shapeElement.setAttribute("fill", "#EC4899");
-          msg = `שודרג ל-fill="#EC4899" (ורוד פוקסיה)`;
-          break;
-        case "10":
-          modifiedSvg = originalSvgs[4];
-          msg = `הוחזר למצב המקורי`;
-          break;
-      }
+    switch(modType) {
+      case "1": shapeElement.setAttribute("fill", "#34D399"); msg = `fill="#34D399" (ירוק מנטה)`; break;
+      case "2": shapeElement.setAttribute("fill", "#FBBF24"); msg = `fill="#FBBF24" (צהוב)`; break;
+      case "3": shapeElement.setAttribute("stroke", "#4338CA"); shapeElement.setAttribute("stroke-width", "8"); msg = `stroke עבה במיוחד`; break;
+      case "4": shapeElement.setAttribute("transform", "scale(0.7)"); msg = `Scale Down`; break;
+      case "5": shapeElement.setAttribute("transform", "scale(1.1)"); msg = `Scale Up`; break;
+      case "6": shapeElement.setAttribute("transform", "translate(15, 0)"); msg = `הוזז ימינה`; break;
+      case "7": shapeElement.setAttribute("transform", "translate(-15, 0)"); msg = `הוזז שמאלה`; break;
+      case "8": shapeElement.setAttribute("opacity", "0.3"); msg = `opacity="0.3"`; break;
+      case "9": shapeElement.setAttribute("fill", "#EC4899"); msg = `fill="#EC4899" (ורוד)`; break;
+      case "10": modifiedSvg = originalSvgs[4]; msg = `איפוס למקור`; break;
     }
 
     let serializer = new XMLSerializer();
@@ -427,7 +457,6 @@
   }
 
   window.onload = function() {
-    updatePreviewAndCode(3, originalSvgs[3]);
     updatePreviewAndCode(4, originalSvgs[4]);
   };
 </script>
